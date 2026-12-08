@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ed">
+  <title>The Unreliable Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span>Flux: a flow or continuous state of change</span></div><a href="#about">About ↘</a></header>
+  <main>
+    <section class="intro">
+      <h1>Memory , In Flux</h1>
+      <p class="statement"> Existing in simultaneous multiplicity anywhere, and anytime, this is a collective memory defined through its medium, one in a state of constant flux.</p>
+      <div class="archive-tools"><p><span id="image-count">00</span> images </p><button class="upload" id="upload-open">＋ contribute</button>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-label="Image archive"></section>
+    <section class="about" id="about"><small>About</small>
+      <p>Memory, In Flux is a community based archival web-project. The project focuses on the possibilities that the reproducibility of the digital image brings to creating a shared history. Every image hosted on Memory, In Flux’s site is uploaded by a user yet constantly informed by other users' interactions with the image. When the image is viewed the server records how long the user has looked at the image, when they were looking at the image, and where their mouse has gone on screen. Each of these interactions then informs how the image is presented over time; the image may lose or gain resolution, lose parts of the image, gain parts of the image, and change size. </p>
+    </section>
+  </main>
+  <footer class="footer"><span>multiplicity</span><span>reproduction</span></footer>
+  <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <header class="viewer-head"><span id="view-id">Archive image</span>
+      <button class="close" id="viewer-close" aria-label="Close image">×</button>
+    </header>
+    <div class="view-layout">
+      <div class="stage" id="stage">
+        <canvas id="image-canvas"></canvas><span class="stage-label"></span>
+      </div><aside class="details">
+        <div><div class="kicker" id="view-date"></div>
+        <h2 id="view-title"></h2>
+    </div>
+    <div class="signals">
+      <div class="kicker">Your impact</div>
+      <div class="signal"><span>time spent</span><strong id="duration">0 sec</strong>
+        <small>time spent affects image resolution.</small></div>
+        <div class="signal"><span>where your pointer is</span><strong id="pointer">—</strong><small>pointer position changes the image size.</small></div>
+        <div class="signal"><span>seen</span><strong id="seen-at">—</strong><small>the visit timestamp reorganizes the image.</small></div>
+        <div class="time-progress"><span id="progress"></span></div></div>
+      <section class="comments" aria-labelledby="comments-title">
+      <div class="comments-heading"><div><div class="kicker">Shared notes</div><h3 id="comments-title">notes<span id="comment-count">0</span></h3></div></div>
+      <div class="comment-list" id="comment-list" aria-live="polite"><p class="comment-empty">Loading comments…</p></div>
+      <form class="comment-form" id="comment-form">
+        <label class="comment-name-label" for="comment-name">name <span>(optional)</span></label>
+        <input id="comment-name" name="name" maxlength="40" placeholder="Anonymous">
+        <label class="comment-text-label" for="comment-text">leave a note</label>
+        <textarea id="comment-text" name="text" rows="2" maxlength="500" required placeholder=""></textarea>
+        <div class="comment-form-foot"><span id="comment-notice" role="status"></span><button class="submit" id="comment-submit" type="submit">add note →</button></div>
+      </form>
+      </section></aside></div>
+    <footer class="viewer-foot"><span></span><span></span></footer>
+  </section>
+  <div class="modal" id="upload-modal"><div class="dialog"><div class="kicker">contribute to the archive</div>
+  <h2>What's your memory?</h2>
+  <p>Choose an image, create a memory.</p>
+  <label class="drop" id="drop-zone"><input type="file" id="file-input" accept="image/*"><b>Choose an image</b><br>
+  <span class="kicker">JPG, PNG, GIF · up to 8 MB</span></label><p class="notice" id="notice" role="status"></p>
+  <div class="actions"><button class="text-btn" id="upload-cancel">Cancel</button><button class="submit" id="upload-submit" disabled>Place in archive →</button></div></div></div>
+</body>
+</html>

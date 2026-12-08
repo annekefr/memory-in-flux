@@ -1,0 +1,22 @@
+{
+  "name": "the-unreliable-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shared image archive altered by every visit.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node --watch server.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.5"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true
+  }
+}
