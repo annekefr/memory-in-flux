@@ -1,5 +1,4 @@
-# The Unreliable Archive
-
+# Memory in Flux
 A small Node.js website where visitors upload images and their visits alter the shared, current version of each image.
 
 ## Run it in VS Code
