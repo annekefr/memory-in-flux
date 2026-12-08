@@ -11,6 +11,15 @@ A small Node.js website where visitors upload images and their visits alter the 
 
 For automatic server restarts while editing, run `npm run dev` instead.
 
+## Deploy on Render
+
+1. In the Render Dashboard, choose **New + → Web Service** and connect `annekefr/memory-in-flux`.
+2. Choose the `main` branch and the **Node** runtime.
+3. Set the build command to `npm install` and the start command to `npm start`.
+4. Choose a service plan and deploy. Render will provide a public `onrender.com` URL when the build finishes.
+
+The app stores uploaded images, comments, and visit data in `data/`. Render's filesystem is temporary unless you attach a persistent disk. To keep archive data across deploys and restarts, attach a disk mounted at `/opt/render/project/src/data`; persistent disks require an eligible paid service. Without a disk, the app can run for a demo, but archive changes may be lost on redeploy or restart.
+
 ## What happens to an image
 
 - **Time looking** gradually lowers its pixel resolution.
