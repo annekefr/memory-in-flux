@@ -11,6 +11,7 @@ const imageDir = path.join(dataDir, 'images');
 const tmpDir = path.join(dataDir, 'tmp');
 const manifestPath = path.join(dataDir, 'archive.json');
 const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || '0.0.0.0';
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -340,6 +341,6 @@ server.on('error', error => {
   console.error('Server error:', error.message);
   process.exitCode = 1;
 });
-server.listen(port, '127.0.0.1', () => {
-  console.log(`The Unreliable Archive is running at http://localhost:${port}`);
+server.listen(port, host, () => {
+  console.log(`The Unreliable Archive is running at http://${host}:${port}`);
 });
